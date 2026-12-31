@@ -1,0 +1,3 @@
+{
+  "install": "set -euo pipefail; command -v ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg); python3 -c \"import numpy, scipy, PIL\" >/dev/null 2>&1 || pip3 install --no-input -q numpy scipy pillow; sed -i '/case \\$- in/,/esac/d' \"$HOME/.bashrc\" 2>/dev/null || true; mkdir -p \"$HOME/remotion-tmp\" \"$HOME/.claude/skills\" \"$HOME/.agents/skills\"; grep -qxF 'export REMOTION_TMP=\"$HOME/remotion-tmp\"' \"$HOME/.bashrc\" || echo 'export REMOTION_TMP=\"$HOME/remotion-tmp\"' >> \"$HOME/.bashrc\"; ln -sfn \"$PWD\" \"$HOME/.claude/skills/cartoon-3d-short\"; ln -sfn \"$PWD\" \"$HOME/.agents/skills/cartoon-3d-short\""
+}
